@@ -1,0 +1,30 @@
+type Query {
+    getAllProducts: [Product]
+    getProductById(id: ID!): Product
+    getAllCommandes: [Commande]
+    getCommandeById(id: ID!): Commande
+    searchProducts(designation: String): [Product]
+    getProductsByMaxPrice(maxPrice: Float): [Product]
+}
+
+type Mutation {
+    createProduct(designation: String!, prixht: Float!, stockdisponible: Int!): Product
+    updateProduct(id: ID!, designation: String, prixht: Float, stockdisponible: Int): Product
+    deleteProduct(id: ID!): Boolean
+    createCommande(clientName: String!, clientTel: String!, clientAddress: String!, productId: ID!): Commande
+}
+
+type Product {
+    id: ID!
+    designation: String
+    prixht: Float
+    stockdisponible: Int
+}
+
+type Commande {
+    id: ID!
+    clientName: String
+    clientTel: String
+    clientAddress: String
+    productId: ID
+}

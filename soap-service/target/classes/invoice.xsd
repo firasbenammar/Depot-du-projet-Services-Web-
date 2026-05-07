@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:tns="http://soap.com/invoice"
+           targetNamespace="http://soap.com/invoice"
+           elementFormDefault="qualified">
+
+    <!-- Calculate Invoice -->
+    <xs:element name="calculateInvoiceRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="productId" type="xs:long"/>
+                <xs:element name="quantity" type="xs:int"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="calculateInvoiceResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="productDesignation" type="xs:string"/>
+                <xs:element name="unitPrice" type="xs:double"/>
+                <xs:element name="quantity" type="xs:int"/>
+                <xs:element name="totalHT" type="xs:double"/>
+                <xs:element name="tva" type="xs:double"/>
+                <xs:element name="totalTTC" type="xs:double"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Get Product Price -->
+    <xs:element name="getProductPriceRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="productId" type="xs:long"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="getProductPriceResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="productId" type="xs:long"/>
+                <xs:element name="designation" type="xs:string"/>
+                <xs:element name="price" type="xs:double"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Check Stock -->
+    <xs:element name="checkStockRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="productId" type="xs:long"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="checkStockResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="productId" type="xs:long"/>
+                <xs:element name="designation" type="xs:string"/>
+                <xs:element name="stockDisponible" type="xs:int"/>
+                <xs:element name="available" type="xs:boolean"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+</xs:schema>

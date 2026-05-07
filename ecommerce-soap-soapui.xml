@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<soapui-project id="invoice-soap-project" name="E-Commerce SOAP Service Tests" resourceRoot="" soapui-version="5.7.0">
+  <interface xsi:type="wsdl:WsdlInterface" id="invoice-interface" name="InvoicePort"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:wsdl="http://eviware.com/soapui/config">
+    <endpoints>
+      <endpoint>http://localhost:8082/ws</endpoint>
+    </endpoints>
+    <operation xsi:type="wsdl:WsdlOperation" isOneWay="false" name="calculateInvoice">
+      <request id="req-calculate" name="calculateInvoice - Test">
+        <request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/"
+                  xmlns:inv="http://soap.com/invoice">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <inv:calculateInvoiceRequest>
+         <inv:productId>1</inv:productId>
+         <inv:quantity>3</inv:quantity>
+      </inv:calculateInvoiceRequest>
+   </soapenv:Body>
+</soapenv:Envelope>]]></request>
+      </request>
+    </operation>
+    <operation xsi:type="wsdl:WsdlOperation" isOneWay="false" name="getProductPrice">
+      <request id="req-price" name="getProductPrice - Test">
+        <request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/"
+                  xmlns:inv="http://soap.com/invoice">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <inv:getProductPriceRequest>
+         <inv:productId>1</inv:productId>
+      </inv:getProductPriceRequest>
+   </soapenv:Body>
+</soapenv:Envelope>]]></request>
+      </request>
+    </operation>
+    <operation xsi:type="wsdl:WsdlOperation" isOneWay="false" name="checkStock">
+      <request id="req-stock" name="checkStock - Test">
+        <request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/"
+                  xmlns:inv="http://soap.com/invoice">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <inv:checkStockRequest>
+         <inv:productId>1</inv:productId>
+      </inv:checkStockRequest>
+   </soapenv:Body>
+</soapenv:Envelope>]]></request>
+      </request>
+    </operation>
+  </interface>
+</soapui-project>

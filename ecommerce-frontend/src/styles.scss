@@ -1,0 +1,90 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --bg-primary: #0f1219;
+  --bg-secondary: #1a1f2e;
+  --bg-card: #232838;
+  --bg-hover: #2a3045;
+  --accent-blue: #4f8cff;
+  --accent-blue-light: #6ba3ff;
+  --accent-cyan: #00d4ff;
+  --accent-gradient: linear-gradient(135deg, #4f8cff, #00d4ff);
+  --text-primary: #e8ecf4;
+  --text-secondary: #8b95a8;
+  --text-muted: #5a6478;
+  --border-color: #2e3548;
+  --danger: #ff4d6a;
+  --success: #2dd4a8;
+  --warning: #ffb74d;
+  --shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+  --radius: 12px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  font-family: 'Inter', sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Angular Material overrides for dark theme */
+.mat-mdc-form-field {
+  --mdc-filled-text-field-container-color: var(--bg-card) !important;
+  --mdc-filled-text-field-label-text-color: var(--text-secondary) !important;
+  --mdc-filled-text-field-input-text-color: var(--text-primary) !important;
+}
+
+.mat-mdc-raised-button.mat-primary {
+  --mdc-protected-button-container-color: var(--accent-blue) !important;
+}
+
+.mat-mdc-table {
+  background: transparent !important;
+  --mdc-table-row-item-outline-color: var(--border-color) !important;
+}
+
+.mat-mdc-header-cell {
+  color: var(--text-secondary) !important;
+  background: var(--bg-secondary) !important;
+  border-bottom-color: var(--border-color) !important;
+}
+
+.mat-mdc-cell {
+  color: var(--text-primary) !important;
+  border-bottom-color: var(--border-color) !important;
+}
+
+.mat-mdc-row:hover .mat-mdc-cell {
+  background: var(--bg-hover) !important;
+}
+
+.mat-mdc-snack-bar-container {
+  --mdc-snackbar-container-color: var(--bg-card) !important;
+  --mdc-snackbar-supporting-text-color: var(--text-primary) !important;
+}
+
+.mat-mdc-dialog-container {
+  --mdc-dialog-container-color: var(--bg-card) !important;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}

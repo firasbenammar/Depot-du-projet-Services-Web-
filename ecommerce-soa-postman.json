@@ -1,0 +1,424 @@
+{
+  "info": {
+    "_postman_id": "ecommerce-soa-full",
+    "name": "E-Commerce SOA - Full Test Suite",
+    "description": "Complete test collection for REST (Products :8041, Orders :8040), GraphQL (:8083), and Python Flask (:5000)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "🟢 REST - Products (port 8041)",
+      "item": [
+        {
+          "name": "GET all products",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8041/produits",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8041",
+              "path": ["produits"]
+            }
+          }
+        },
+        {
+          "name": "GET product by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8041/produits/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8041",
+              "path": ["produits", "1"]
+            }
+          }
+        },
+        {
+          "name": "POST create product",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"designation\": \"Laptop Pro X\",\n  \"prixht\": 899.99,\n  \"stockdisponible\": 50\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "http://localhost:8041/produits",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8041",
+              "path": ["produits"]
+            }
+          }
+        },
+        {
+          "name": "PUT update product",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"designation\": \"Laptop Pro X Updated\",\n  \"prixht\": 799.99,\n  \"stockdisponible\": 45\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "http://localhost:8041/produits/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8041",
+              "path": ["produits", "1"]
+            }
+          }
+        },
+        {
+          "name": "DELETE product",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8041/produits/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8041",
+              "path": ["produits", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "🟢 REST - Orders (port 8040)",
+      "item": [
+        {
+          "name": "GET all orders",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8040/commandes",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8040",
+              "path": ["commandes"]
+            }
+          }
+        },
+        {
+          "name": "POST create order",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"clientName\": \"John Doe\",\n  \"clientTel\": \"+216 12 345 678\",\n  \"clientAddress\": \"123 Main Street, Tunis\",\n  \"productId\": 1\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "http://localhost:8040/commandes",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8040",
+              "path": ["commandes"]
+            }
+          }
+        },
+        {
+          "name": "PUT update order",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"clientName\": \"Jane Doe\",\n  \"clientTel\": \"+216 98 765 432\",\n  \"clientAddress\": \"456 New Street, Sfax\",\n  \"productId\": 2\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "http://localhost:8040/commandes/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8040",
+              "path": ["commandes", "1"]
+            }
+          }
+        },
+        {
+          "name": "DELETE order",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8040/commandes/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8040",
+              "path": ["commandes", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "🟣 GraphQL (port 8083)",
+      "item": [
+        {
+          "name": "Query - getAllProducts",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"{ getAllProducts { id designation prixht stockdisponible } }\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "http://localhost:8083/graphql",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8083",
+              "path": ["graphql"]
+            }
+          }
+        },
+        {
+          "name": "Query - getProductById",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"{ getProductById(id: 1) { id designation prixht stockdisponible } }\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "http://localhost:8083/graphql",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8083",
+              "path": ["graphql"]
+            }
+          }
+        },
+        {
+          "name": "Query - searchProducts",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"{ searchProducts(designation: \\\"Laptop\\\") { id designation prixht } }\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "http://localhost:8083/graphql",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8083",
+              "path": ["graphql"]
+            }
+          }
+        },
+        {
+          "name": "Query - getAllCommandes",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"{ getAllCommandes { id clientName clientTel clientAddress productId } }\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "http://localhost:8083/graphql",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8083",
+              "path": ["graphql"]
+            }
+          }
+        },
+        {
+          "name": "Query - getProductsByMaxPrice",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"{ getProductsByMaxPrice(maxPrice: 500.0) { id designation prixht } }\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "http://localhost:8083/graphql",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8083",
+              "path": ["graphql"]
+            }
+          }
+        },
+        {
+          "name": "Mutation - createProduct",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"mutation { createProduct(designation: \\\"Smartphone Galaxy\\\", prixht: 349.99, stockdisponible: 100) { id designation prixht } }\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "http://localhost:8083/graphql",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8083",
+              "path": ["graphql"]
+            }
+          }
+        },
+        {
+          "name": "Mutation - createCommande",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"mutation { createCommande(clientName: \\\"Alice\\\", clientTel: \\\"555-1234\\\", clientAddress: \\\"789 Oak Ave\\\", productId: 1) { id clientName } }\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "http://localhost:8083/graphql",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8083",
+              "path": ["graphql"]
+            }
+          }
+        },
+        {
+          "name": "Mutation - deleteProduct",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"mutation { deleteProduct(id: 1) }\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "http://localhost:8083/graphql",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8083",
+              "path": ["graphql"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "🐍 Python Flask - Recommendations (port 5000)",
+      "item": [
+        {
+          "name": "GET health check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/health",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["health"]
+            }
+          }
+        },
+        {
+          "name": "GET top products",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/top-products",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["top-products"]
+            }
+          }
+        },
+        {
+          "name": "GET recommendations for product 1",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/recommendations/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["recommendations", "1"]
+            }
+          }
+        },
+        {
+          "name": "GET suggestions with budget 500",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/suggestions?budget=500",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["suggestions"],
+              "query": [{ "key": "budget", "value": "500" }]
+            }
+          }
+        },
+        {
+          "name": "GET suggestions with budget 2000",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/suggestions?budget=2000",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["suggestions"],
+              "query": [{ "key": "budget", "value": "2000" }]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
